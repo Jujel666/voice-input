@@ -43,3 +43,12 @@ powershell -ExecutionPolicy Bypass -File installer\build-all.ps1 -Only AMD    # 
 
 Перевірка без мікрофона: `voice-input.exe test файл.wav [мова]`.
 Портативний режим: поклади `voice-input.json` (або порожній файл `portable`) поруч з exe.
+
+## Ліцензія та юридичне
+- Умови використання для кінцевих користувачів — [installer/EULA.txt](installer/EULA.txt) (показується в інсталяторі).
+  Вона потрібна ще й тому, що інсталятор вкладає NVIDIA CUDA Runtime і Microsoft VC++ Runtime: їхні ліцензії
+  на розповсюдження вимагають, щоб умови для користувача захищали їхніх власників не менше.
+- Сторонні компоненти — [THIRD-PARTY-NOTICES.txt](THIRD-PARTY-NOTICES.txt). Згенеровано з `cargo metadata`;
+  після оновлення залежностей перегенеруй цей файл.
+- Конфіденційність — [installer/PRIVACY.txt](installer/PRIVACY.txt). Зміни — [CHANGELOG.md](CHANGELOG.md).
+- Вихідний код: усі права захищено (не публікується).

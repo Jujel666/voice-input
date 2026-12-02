@@ -158,7 +158,7 @@ fn show_menu() {
         AppendMenuW(m, MF_SEPARATOR, 0, std::ptr::null());
         AppendMenuW(m, MF_STRING | chk(ENABLED.load(Ordering::Relaxed)), C_ENABLE, w("Увімкнено").as_ptr());
         AppendMenuW(m, MF_STRING | chk(LLM_ON.load(Ordering::Relaxed)), C_LLM,
-                    w("Чистка тексту через Qwen (якщо завантажена)").as_ptr());
+                    w("Чистка тексту через LLM (LM Studio)").as_ptr());
         AppendMenuW(m, MF_STRING | chk(LEARN_ON.load(Ordering::Relaxed)), C_LEARN, w("Навчатися новим словам").as_ptr());
         AppendMenuW(m, MF_STRING | chk(win::autostart_enabled()), C_AUTO, w("Запускати з Windows").as_ptr());
         AppendMenuW(m, MF_SEPARATOR, 0, std::ptr::null());

@@ -5,16 +5,19 @@
   #define Variant "Universal"
 #endif
 #ifndef Version
-  #define Version "1.0.0"
+  #define Version "1.0.1"
 #endif
 #ifndef ExeDir
-  #define ExeDir "..\target-cpu\release"
+  #define ExeDir "..\target\release"
 #endif
 #ifndef ModelFile
-  #define ModelFile "D:\ai_agent\models\whisper\ggml-large-v3-turbo-q5_0.bin"
+  #define ModelFile "..\models\ggml-large-v3-turbo-q5_0.bin"
 #endif
 #ifndef CudaBin
   #define CudaBin "C:\Program Files\NVIDIA GPU Computing Toolkit\CUDA\v13.5\bin\x64"
+#endif
+#ifndef CrtDir
+  #error CrtDir (папка Microsoft.VC143.CRT) передає build-all.ps1
 #endif
 
 #if Variant == "NVIDIA"
@@ -32,6 +35,14 @@ AppName=Голосовий ввід
 AppVersion={#Version}
 AppVerName=Голосовий ввід {#Version} — {#VariantName}
 AppPublisher=Voice Input
+AppCopyright=Copyright (c) 2026 Voice Input developers
+LicenseFile=EULA.txt
+VersionInfoVersion={#Version}
+VersionInfoCompany=Voice Input
+VersionInfoDescription=Голосовий ввід — інсталятор
+VersionInfoCopyright=Copyright (c) 2026 Voice Input developers
+VersionInfoProductName=Голосовий ввід
+VersionInfoProductVersion={#Version}
 DefaultDirName={localappdata}\Programs\VoiceInput
 DefaultGroupName=Голосовий ввід
 DisableProgramGroupPage=yes
@@ -63,6 +74,13 @@ Name: "desktopicon"; Description: "Ярлик на робочому столі";
 Source: "{#ExeDir}\voice-input.exe"; DestDir: "{app}"; Flags: ignoreversion
 Source: "{#ModelFile}"; DestDir: "{app}\models"; Flags: ignoreversion nocompression
 Source: "README.txt"; DestDir: "{app}"; Flags: ignoreversion isreadme
+Source: "EULA.txt"; DestDir: "{app}"; Flags: ignoreversion
+Source: "PRIVACY.txt"; DestDir: "{app}"; Flags: ignoreversion
+Source: "..\THIRD-PARTY-NOTICES.txt"; DestDir: "{app}"; Flags: ignoreversion
+; Visual C++ Runtime поруч з exe (app-local): на чистій Windows його може не бути
+Source: "{#CrtDir}\msvcp140.dll"; DestDir: "{app}"; Flags: ignoreversion
+Source: "{#CrtDir}\vcruntime140.dll"; DestDir: "{app}"; Flags: ignoreversion
+Source: "{#CrtDir}\vcruntime140_1.dll"; DestDir: "{app}"; Flags: ignoreversion
 #if Variant == "NVIDIA"
 Source: "{#CudaBin}\cublas64_13.dll"; DestDir: "{app}"; Flags: ignoreversion
 Source: "{#CudaBin}\cublasLt64_13.dll"; DestDir: "{app}"; Flags: ignoreversion

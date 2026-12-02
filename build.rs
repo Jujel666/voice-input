@@ -13,7 +13,10 @@ fn main() {
     res.set_icon(ico.to_str().unwrap())
         .set("FileDescription", "Голосовий ввід (Whisper)")
         .set("ProductName", "Voice Input")
-        .set("OriginalFilename", "voice-input.exe");
+        .set("OriginalFilename", "voice-input.exe")
+        .set("CompanyName", "Voice Input")
+        .set("LegalCopyright", "© 2026 Voice Input developers. Third-party notices: THIRD-PARTY-NOTICES.txt")
+        .set("LegalTrademarks", "Not affiliated with NVIDIA, Microsoft or OpenAI");
     res.compile().expect("rc.exe (Windows SDK) не знайдено");
 
     // важкі GPU-бібліотеки вантажаться лише при першому розпізнаванні, а не при старті програми

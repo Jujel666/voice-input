@@ -35,3 +35,10 @@
   • небажану заміну можна видалити, а слово — додати в "blocked".
 
 Журнал: %APPDATA%\VoiceInput\voice-input.log
+
+ЛІЦЕНЗІЯ ТА КОНФІДЕНЦІЙНІСТЬ
+  EULA.txt                 умови використання (безкоштовно, «як є»)
+  PRIVACY.txt              які дані обробляються (усе локально, без телеметрії)
+  THIRD-PARTY-NOTICES.txt  сторонні компоненти та їхні ліцензії (whisper.cpp, Whisper, NVIDIA CUDA,
+                           Microsoft Visual C++ Runtime, бібліотеки Rust)
+NVIDIA, CUDA, Windows, AMD, Vulkan — торговельні марки їхніх власників; програма з ними не пов'язана.

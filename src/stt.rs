@@ -68,6 +68,8 @@ impl Stt {
     pub fn transcribe(&mut self, audio: &[f32], lang: &str, prompt: &str, beam: i32) -> Result<String, String> {
         self.last_used = Instant::now();
         let (_, st) = self.model.as_mut().ok_or("модель не завантажена")?;
+        // на процесорі beam search уповільнює в ~4 рази (15 с замість 4 на фразу) — там лише жадібний пошук
+        let beam = if BACKEND == "CPU" { 1 } else { beam };
         let strategy = if beam > 1 {
             SamplingStrategy::BeamSearch { beam_size: beam, patience: -1.0 }
         } else {
@@ -79,6 +81,14 @@ impl Stt {
             p.set_initial_prompt(prompt);
         }
         p.set_n_threads(threads());
+        if BACKEND == "CPU" {
+            // енкодер завжди рахує 30-секундне вікно (1500 кадрів); для короткої фрази на CPU це
+            // основна затримка — обмежуємо вікно реальною довжиною аудіо із запасом
+            let frames = (audio.len() as f32 / 16_000.0 * 50.0) as i32 + 128;
+            if frames < 1500 {
+                p.set_audio_ctx(frames.max(256));
+            }
+        }
         p.set_no_context(true);
         p.set_suppress_blank(true);
         p.set_no_speech_thold(0.6);
